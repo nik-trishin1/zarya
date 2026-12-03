@@ -19,18 +19,19 @@
 
 1. **Кнопки на странице события** — одно место для действий: либо липкая панель снизу, либо блок выше описания; **не оба сразу**. Нужен Human summary (выбор layout). См. **UX-event-actions**.
 2. **Дублирование события** из админ-архива (**T-302**) — следом после UX; нужен Human summary approve.
-3. **Владение и правка событий в приложении** (**T-301**) — желательно, но **не в очередь**, пока не закрыты бизнес-вопросы (см. OPEN QUESTIONS в тикете / ниже). ADR-014 есть; нужен дизайн логики, потом разрез на child tickets.
+3. **Владение и правка событий в приложении** (**T-301**) — желательно после UX + T-302; ключевые вопросы закрыты 2026-12-03 (см. Decisions в тикете). Остаётся **owners vs propose** (отложено до реализации) + разрез на child tickets. ADR-014 есть.
 
 **Позже / парковка (не near-term):** категории и фильтры (**T-204**); аналитика админа (**T-206**); коды доступа / «круг» — только после ADR (**T-201**); система инвайтов (**T-303**); публичный веб zarya.org — отложено (**T-304**); почти-полные места для «Подумаю» — низкий приоритет (**T-212**).
 
-### T-301 — OPEN QUESTIONS (не выдумывать ответы)
+### T-301 — Decisions (2026-12-03) / still deferred
 
-Перед enqueue / разрезом на child tickets закрыть с Никитой:
+**Решено:**
 
-1. При каких изменениях полей зарегистрированные получают апдейт — **автоматически** или админ **сам решает**, слать ли announce?
-2. Владелец правит **только свои** события или также **чужие**?
-3. Как владелец **создаёт** событие: только бот / create в приложении / propose-flow?
-4. Что значит **status** в ADR-014 (см. тикет T-301 — краткое пояснение по ADR; значения: `draft` / `published` / `cancelled`).
+1. **Notify on edit** — после правок промпт с опциональным «Сообщить участникам об изменениях» (не silent, не auto). В боте сегодня: create умеет optional notify; **edit — silent** (проверено в `event_edit.py`). In-app edit → зеркалить create.
+2. **Create/edit path v1** — бот create/edit ок; in-app edit можно; in-app create не обязателен для первого среза.
+3. **Status** — `draft` / `published` / `cancelled` ок (ADR-014).
+
+**Отложено до реализации:** owners vs propose (external owner ≠ propose-form; либо drop propose, либо admin review) — cross-link [T-202](tickets/T-202-propose-event.md) / ADR-016. Own-only vs edit-others — часть той же отложенной модели.
 
 ---
 
@@ -60,7 +61,7 @@ Ordered for product triage — not a factory queue. Nothing below is factory-rea
 
 | ID | Title | Blocker | Links |
 |----|-------|---------|-------|
-| **T-301** | Event ownership + in-app admin editing | Desirable; **business-logic design first** (OPEN QUESTIONS in ticket) — then split into child tickets. ADR-014 exists. | [ticket](tickets/T-301-event-ownership-editing.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) · near-term #3 (gated) |
+| **T-301** | Event ownership + in-app admin editing | Desirable after UX + T-302; key Qs answered 2026-12-03 (notify prompt; bot create/edit OK; status OK). Still deferred: owners vs propose. Then split child tickets. | [ticket](tickets/T-301-event-ownership-editing.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) · near-term #3 |
 
 ### Needs ADR (not Ready) — parked / later
 
@@ -94,6 +95,6 @@ Full history in [`tasks-archive.md`](tasks-archive.md). Latest: T-213 / T-214 / 
 ## Suggested next product decisions
 
 1. **UX-event-actions** Human summary — sticky **or** above-description (one only); then **T-302** event duplication approve.
-2. **T-301** — close OPEN QUESTIONS (field-change notify policy; own-only vs edit others; create path; confirm ADR-014 `status` meaning) before split/enqueue. Desirable, not blocked on circle work.
-3. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand.
+2. **T-301** — key business answers recorded 2026-12-03; next: split child tickets when ready. Owners vs propose still deferred (do not invent). Desirable, not blocked on circle work.
+3. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand; if T-301 introduces external owners, revisit propose-form vs admin-review at implementation time (see T-301 Still deferred).
 4. Circle / notify-audience / middle-band product item — **dropped** (2026-12-03): Nikita creates a new recipient/access group via ADR-020 ops; no product ticket.

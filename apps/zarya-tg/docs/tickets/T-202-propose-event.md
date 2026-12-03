@@ -54,3 +54,4 @@
 
 - Repo has no `deferred` status; use `cancelled` with explicit “deferred until demand” (same pattern as T-205).
 - Not factory-ready. No product code.
+- **2026-12-03 (cross-link T-301):** creating as an **external owner** vs **propose-event** are different jobs. If T-301 introduces external owners, prefer dropping the propose-form idea **or** routing everything through admin review — deep design deferred to T-301 implementation time (see T-301 Still deferred / ADR-016).
