@@ -14,9 +14,10 @@
 
 Что делаем сейчас и сразу после — без кодов в заголовках. Коды тикетов только в скобках, один раз.
 
-1. **Пилот с друзьями** — влить pilot-kit (если PR #52 ещё открыт), проверить среду, пройти e2e, позвать 3–5 человек (iOS + Android), собрать баги по шаблону, к ~20 только после зелёной волны 1. См. [`launch-ops-checklist.md`](launch-ops-checklist.md).
-2. **Кнопки на странице события** — одно место для действий: либо липкая панель снизу, либо блок выше описания; **не оба сразу**. Нужен Human summary (выбор layout). См. строку ниже.
-3. **Потом (парковка):** дублировать событие из архива (**T-302**); владение и правка событий в приложении — сначала разрезать на части (**T-301**); категории и фильтры (**T-204**); аналитика админа (**T-206**); коды доступа / «круг» — только после ADR, сейчас не трогаем (**T-201**); система инвайтов (**T-303**); публичный веб zarya.org — отложено (**T-304**); почти-полные места для «Подумаю» — низкий приоритет (**T-212**).
+> Структурированная волна «пилот с друзьями» отменена 2026-12-03: продукт уже в живом использовании (30+ пользователей).
+
+1. **Кнопки на странице события** — одно место для действий: либо липкая панель снизу, либо блок выше описания; **не оба сразу**. Нужен Human summary (выбор layout). См. строку ниже.
+2. **Потом (парковка):** дублировать событие из архива (**T-302**); владение и правка событий в приложении — сначала разрезать на части (**T-301**); категории и фильтры (**T-204**); аналитика админа (**T-206**); коды доступа / «круг» — только после ADR, сейчас не трогаем (**T-201**); система инвайтов (**T-303**); публичный веб zarya.org — отложено (**T-304**); почти-полные места для «Подумаю» — низкий приоритет (**T-212**).
 
 ---
 
@@ -79,8 +80,7 @@ Full history in [`tasks-archive.md`](tasks-archive.md). Latest: T-213 / T-214 / 
 
 ## Suggested next product decisions
 
-1. Finish pilot track (PR #52 → e2e → wave 1) before product bets.
-2. **UX-event-actions** Human summary — sticky **or** above-description (one only); then **T-302** event duplication approve.
-3. Whether **T-301** ownership/edit is next Iteration 3 priority (split required).
-4. Circle: notify-first pain → announce-audience (option B) may beat a new visibility tier; middle band exists → second `access_group` / announce-list **after** pilot only; **no T-201** without ADR.
-5. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand.
+1. **UX-event-actions** Human summary — sticky **or** above-description (one only); then **T-302** event duplication approve.
+2. Whether **T-301** ownership/edit is next Iteration 3 priority (split required).
+3. Circle: notify-first pain → announce-audience (option B) may beat a new visibility tier; middle band exists → second `access_group` / announce-list as follow-up; **no T-201** without ADR.
+4. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand.
