@@ -14,10 +14,23 @@
 
 Что делаем сейчас и сразу после — без кодов в заголовках. Коды тикетов только в скобках, один раз.
 
-> Структурированная волна «пилот с друзьями» отменена 2026-12-03: продукт уже в живом использовании (30+ пользователей).
+> Структурированная волна «пилот с друзьями» отменена 2026-12-03: продукт уже в живом использовании (30+ пользователей).  
+> Уведомления / «средний круг» / announce-audience: **снято** — Никита закроет ops-ом (новая access-группа по ADR-020), без продуктовой работы.
 
-1. **Кнопки на странице события** — одно место для действий: либо липкая панель снизу, либо блок выше описания; **не оба сразу**. Нужен Human summary (выбор layout). См. строку ниже.
-2. **Потом (парковка):** дублировать событие из архива (**T-302**); владение и правка событий в приложении — сначала разрезать на части (**T-301**); категории и фильтры (**T-204**); аналитика админа (**T-206**); коды доступа / «круг» — только после ADR, сейчас не трогаем (**T-201**); система инвайтов (**T-303**); публичный веб zarya.org — отложено (**T-304**); почти-полные места для «Подумаю» — низкий приоритет (**T-212**).
+1. **Кнопки на странице события** — одно место для действий: либо липкая панель снизу, либо блок выше описания; **не оба сразу**. Нужен Human summary (выбор layout). См. **UX-event-actions**.
+2. **Дублирование события** из админ-архива (**T-302**) — следом после UX; нужен Human summary approve.
+3. **Владение и правка событий в приложении** (**T-301**) — желательно, но **не в очередь**, пока не закрыты бизнес-вопросы (см. OPEN QUESTIONS в тикете / ниже). ADR-014 есть; нужен дизайн логики, потом разрез на child tickets.
+
+**Позже / парковка (не near-term):** категории и фильтры (**T-204**); аналитика админа (**T-206**); коды доступа / «круг» — только после ADR (**T-201**); система инвайтов (**T-303**); публичный веб zarya.org — отложено (**T-304**); почти-полные места для «Подумаю» — низкий приоритет (**T-212**).
+
+### T-301 — OPEN QUESTIONS (не выдумывать ответы)
+
+Перед enqueue / разрезом на child tickets закрыть с Никитой:
+
+1. При каких изменениях полей зарегистрированные получают апдейт — **автоматически** или админ **сам решает**, слать ли announce?
+2. Владелец правит **только свои** события или также **чужие**?
+3. Как владелец **создаёт** событие: только бот / create в приложении / propose-flow?
+4. Что значит **status** в ADR-014 (см. тикет T-301 — краткое пояснение по ADR; значения: `draft` / `published` / `cancelled`).
 
 ---
 
@@ -40,16 +53,16 @@ Ordered for product triage — not a factory queue. Nothing below is factory-rea
 
 | ID | Title | Blocker | Links |
 |----|-------|---------|-------|
-| **UX-event-actions** | Event page actions — one placement | Human summary must pick **either** sticky bottom bar **or** actions above description — **not both** (Nikita 2026-12-03). Prefer sticky for thumb reach / long descriptions. Layout-only; ADR-024 locks stay (no MainButton, ghost cancel, two RSVP circles). | near-term · no ticket file yet |
-| **T-302** | Admin event duplication | Approve (may need thin ADR addendum) | [ticket](tickets/T-302-event-duplication.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) |
+| **UX-event-actions** | Event page actions — one placement | Human summary must pick **either** sticky bottom bar **or** actions above description — **not both** (Nikita 2026-12-03). Prefer sticky for thumb reach / long descriptions. Layout-only; ADR-024 locks stay (no MainButton, ghost cancel, two RSVP circles). | near-term #1 · no ticket file yet |
+| **T-302** | Admin event duplication | Approve (may need thin ADR addendum) | [ticket](tickets/T-302-event-duplication.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) · near-term #2 |
 
 ### Needs split / more design before enqueue
 
 | ID | Title | Blocker | Links |
 |----|-------|---------|-------|
-| **T-301** | Event ownership + in-app admin editing | Split into child tickets; ADR-014 exists | [ticket](tickets/T-301-event-ownership-editing.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) |
+| **T-301** | Event ownership + in-app admin editing | Desirable; **business-logic design first** (OPEN QUESTIONS in ticket) — then split into child tickets. ADR-014 exists. | [ticket](tickets/T-301-event-ownership-editing.md) · [ADR-014](decisions/014-event-ownership-and-inline-editing.md) · near-term #3 (gated) |
 
-### Needs ADR (not Ready)
+### Needs ADR (not Ready) — parked / later
 
 | ID | Title | Missing | Links |
 |----|-------|---------|-------|
@@ -81,6 +94,6 @@ Full history in [`tasks-archive.md`](tasks-archive.md). Latest: T-213 / T-214 / 
 ## Suggested next product decisions
 
 1. **UX-event-actions** Human summary — sticky **or** above-description (one only); then **T-302** event duplication approve.
-2. Whether **T-301** ownership/edit is next Iteration 3 priority (split required).
-3. Circle: notify-first pain → announce-audience (option B) may beat a new visibility tier; middle band exists → second `access_group` / announce-list as follow-up; **no T-201** without ADR.
-4. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand.
+2. **T-301** — close OPEN QUESTIONS (field-change notify policy; own-only vs edit others; create path; confirm ADR-014 `status` meaning) before split/enqueue. Desirable, not blocked on circle work.
+3. Do **not** enqueue T-202 product work — deferred to concierge (ADR-016) until clear demand.
+4. Circle / notify-audience / middle-band product item — **dropped** (2026-12-03): Nikita creates a new recipient/access group via ADR-020 ops; no product ticket.
