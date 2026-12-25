@@ -20,6 +20,19 @@ The official installer writes these paths (keep the canon folder name exact — 
 | `.claude/skills/nmt-*` | Claude Code skills (`/nmt-…`) |
 | `.agents/skills/nmt-*` | Codex skills (`$nmt-…`) |
 | `.cursor/skills/nmt-*` | Same Codex-flavored skills, copied for Cursor discovery |
+
+### Mirror model (not three identical copies)
+
+The official installer writes **two platform variants** — `.agents/skills` (Codex) and `.claude/skills` (Claude Code). Their `SKILL.md` and `PRODUCER-CONTRACT.md` files **differ by design** (invoke syntax, `request_user_input` vs `AskUserQuestion`, `AGENTS.md` vs `CLAUDE.md`). Do not byte-sync those trees; re-run the installer on upgrade instead.
+
+What **must** stay aligned:
+
+| Check | Paths |
+|-------|--------|
+| Shared vendored files | `READABILITY-CONTRACT.md`, each `references/glossary.md` — identical in `.agents` and `.claude` |
+| Cursor copy | `.cursor/skills/nmt-*` + contracts — byte-identical to `.agents/skills` (maintained by `sync-cursor-skills.sh`) |
+
+CI runs `process/next-move-theory/check-skills-mirror.sh` on every PR. After `nmt-upgrade` / the installer, always run `sync-cursor-skills.sh` so Cursor stays in sync.
 | `.cursor/skills/product-hypothesis/` | Cursor front door / router (this repo) |
 | `AGENTS.md` / `CLAUDE.md` | Installer injects a rules block between `<!-- Next-Move-Theory-Rules:… -->` markers; zarya removes it (token cost) — see Install / update |
 | `process/next-move-theory/NextMoveTheory-README.md` | Upstream README, renamed and kept here so it does not clobber the project README |

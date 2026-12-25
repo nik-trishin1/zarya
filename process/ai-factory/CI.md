@@ -6,7 +6,8 @@ Minimum gates before a factory ticket can be `done`.
 
 1. **Automated tests** for the touched backend/services layer (e.g. `pytest`).
 2. **Lint + production build** for the touched frontend/app layer.
-3. **PR template** checklist filled (ticket link, verification, review pass).
+3. **NMT skills mirror** — `bash process/next-move-theory/check-skills-mirror.sh` (also in `.github/workflows/ci.yml`).
+4. **PR template** checklist filled (ticket link, verification, review pass).
 
 CI is the clean slate: a fresh runner with no author-machine state. A green local run does not replace a green CI run.
 
